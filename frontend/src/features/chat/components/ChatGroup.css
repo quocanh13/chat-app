@@ -1,0 +1,829 @@
+/* ChatGroup.css */
+.chat-group-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+/* Header */
+.chat-group-header {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.header-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    color: #050505;
+}
+
+.header-subtitle {
+    font-size: 13px;
+    color: #65676b;
+    margin: 0;
+}
+
+/* Nút thông tin nhóm ở góc phải header */
+.header-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    background-color: transparent;
+}
+
+.header-btn:hover {
+    background-color: #f0f2f5;
+}
+
+.header-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* Message List */
+.message-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Message Item */
+.message-item-wrapper {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 65%;
+}
+
+.message-item-wrapper.received {
+    align-self: flex-start;
+}
+
+.message-item-wrapper.sent {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message-user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.message-item-wrapper.sent .message-user-avatar {
+    display: none; 
+}
+
+.message-content-box {
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 15px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.received .message-content-box {
+    background-color: #f0f2f5;
+    color: #050505;
+}
+
+.sent .message-content-box {
+    background-color: #0084ff;
+    color: #ffffff;
+}
+
+.message-content-box p {
+    margin: 0;
+}
+
+/* Message Input */
+.message-input-container {
+    padding: 16px 20px;
+    background-color: #ffffff;
+    border-top: 1px solid #f0f2f5;
+}
+
+.message-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* KHẮC PHỤC CHÍNH: Tạo nút bấm tròn rỗng bọc ngoài hành động */
+.input-action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%; /* Ép bo tròn nút bấm ngoài */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    background-color: transparent;
+    flex-shrink: 0;
+}
+
+.input-action-btn:hover {
+    background-color: #f0f2f5;
+}
+
+/* Icon gốc bên trong được bảo toàn 100% hình khối */
+.input-action-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain; 
+    cursor: pointer;
+}
+
+/* Cấu hình để ẩn input file đè lên nút bấm */
+.file-input-wrapper {
+    position: relative;
+}
+
+.file-input-wrapper input[type="file"] {
+    display: none;
+}
+
+.text-input-field {
+    flex: 1;
+    height: 40px;
+    background-color: #f0f2f5;
+    border: none;
+    border-radius: 20px;
+    padding: 0 16px;
+    font-size: 15px;
+    outline: none;
+    color: #050505;
+}
+
+.text-input-field::placeholder {
+    color: #65676b;
+}
+
+/* Reset style mặc định cho thẻ button gửi */
+.send-btn {
+    border: none;
+    background: none;
+    padding: 0;
+}
+
+/* ========================================== */
+/* File Preview Card Styles                   */
+/* ========================================== */
+
+.file-preview-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #f0f2f5;
+    padding: 10px 14px;
+    border-radius: 12px;
+    max-width: 280px;
+    margin-bottom: 12px;
+    position: relative;
+    border: 1px solid #e4e6eb;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.file-preview-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    flex-shrink: 0;
+}
+
+.file-preview-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.file-preview-info {
+    flex: 1;
+    min-width: 0; /* Khắc phục lỗi text-overflow trong flexbox */
+}
+
+.file-preview-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #050505;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Tự động cắt ngắn tên file dài thành "ten_file_qua_dai..." */
+}
+
+.file-preview-size {
+    font-size: 12px;
+    color: #65676b;
+    margin: 2px 0 0 0;
+}
+
+/* Nút xóa file đính kèm nhanh */
+.file-preview-remove-btn {
+    background: #e4e6eb;
+    border: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #65676b;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    padding: 0;
+}
+
+.file-preview-remove-btn:hover {
+    background-color: #b0b3b8;
+    color: #050505;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Container căn giữa Loader trong danh sách tin nhắn */
+.message-list-loader-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    width: 100%;
+}
+
+/* Ghi đè (Style lại) Loader cho hợp với nền trắng của khung chat */
+.message-list-loader-container .loader {
+    width: 28px;                     /* Tăng kích thước lên một chút cho dễ nhìn */
+    height: 28px;
+    border: 3px solid #f0f2f5;       /* Đổi nền đường viền thành màu xám nhạt */
+    border-top-color: #0084ff;       /* Đổi màu xoay thành xanh chủ đạo của app */
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100; 
+    animation: modalFadeIn 0.25s ease-out;
+}
+
+/* Khung nội dung chính to ở giữa màn hình[cite: 3] */
+.group-info-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 650px; 
+    max-height: 85vh; 
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
+    padding: 32px 24px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow-y: auto; 
+    animation: modalSlideUp 0.25s ease-out;
+}
+
+/* Nút Đóng (✕) ở góc trên bên phải[cite: 3] */
+.modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background-color: #f0f2f5;
+    color: #65676b;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    z-index: 10;
+}
+
+.modal-close-btn:hover {
+    background-color: #e4e6eb;
+    color: #050505;
+}
+
+/* Tinh chỉnh phần tóm tắt thông tin nằm trong popup[cite: 3] */
+.group-info-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.group-info-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f0f2f5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.group-info-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.group-info-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #050505;
+    margin: 0;
+}
+
+.group-info-count {
+    font-size: 14px;
+    color: #65676b;
+    margin: 0;
+}
+
+.group-info-count span {
+    font-weight: 600;
+    color: #0084ff;
+}
+
+/* ========================================== */
+/* Add Member Section                         */
+/* ========================================== */
+
+.add-member-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #050505;
+    margin: 0;
+}
+
+.add-member-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.add-member-input {
+    flex: 1;
+    height: 40px;
+    background-color: #f0f2f5;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    padding: 0 16px;
+    font-size: 14px;
+    outline: none;
+    color: #050505;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.add-member-input:focus {
+    background-color: #ffffff;
+    border-color: #0084ff;
+    box-shadow: 0 0 0 2px rgba(0, 132, 255, 0.2);
+}
+
+.add-member-input::placeholder {
+    color: #65676b;
+}
+
+.add-member-btn {
+    background-color: #0084ff;
+    color: #ffffff;
+    border: none;
+    height: 40px;
+    padding: 0 24px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+
+.add-member-btn:hover {
+    background-color: #0073e6;
+}
+
+.add-member-btn:active {
+    transform: scale(0.96);
+}
+
+.group-action-section {
+    display: flex;
+    justify-content: flex-end; /* Căn nút xích sang lề phải */
+    padding-top: 16px;
+    border-top: 1px solid #f0f2f5;
+    margin-top: 8px;
+}
+
+.leave-delete-group-btn {
+    background-color: #ffebe9; /* Nền đỏ cực nhạt tinh tế */
+    color: #fa383e;            /* Chữ đỏ */
+    border: 1px solid rgba(250, 56, 62, 0.2);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hiệu ứng trỏ chuột: Đỏ rực lên */
+.leave-delete-group-btn:hover {
+    background-color: #fa383e;
+    color: #ffffff;
+    border-color: #fa383e;
+    box-shadow: 0 4px 12px rgba(250, 56, 62, 0.2);
+}
+
+.leave-delete-group-btn:active {
+    transform: scale(0.96);
+}
+
+/* ========================================== */
+/* Danh sách thành viên (MemberList)[cite: 3]          */
+/* ========================================== */
+
+.group-info-members-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.member-list-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #050505;
+    margin: 0 0 16px 0;
+}
+
+.member-table-responsive {
+    width: 100%;
+    border: 1px solid #e4e6eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* ========================================== */
+/* Từng thành viên (MemberItem)               */
+/* ========================================== */
+
+.member-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.member-table th {
+    padding: 12px 16px;
+    background-color: #f7f8fa;
+    color: #65676b;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid #e4e6eb;
+}
+
+.member-table td {
+    padding: 8px 16px;   
+    border-bottom: 1px solid #f0f2f5;
+    vertical-align: middle;
+    color: #050505;
+}
+
+.member-table tr:last-child td {
+    border-bottom: none; 
+}
+
+.member-table tr:hover td {
+    background-color: #fafbfc; 
+}
+
+.member-cell-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.member-cell-avatar {
+    width: 24px;         
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.member-cell-name {
+    font-weight: 500;
+    color: #050505;
+    font-size: 15px;
+}
+
+.member-cell-username {
+    color: #65676b;
+    font-size: 14px;
+}
+
+.member-role-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.member-role-badge.host {
+    background-color: #e7f3ff; 
+    color: #0084ff;            
+}
+
+.member-role-badge.member {
+    background-color: #f0f2f5; 
+    color: #65676b;            
+}
+
+.member-host-action {
+    color: #bcc0c4;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.member-delete-btn {
+    background-color: #fa383e; 
+    color: #ffffff;            
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.member-delete-btn:hover {
+    background-color: #d92b2f; 
+}
+
+.member-delete-btn:active {
+    transform: scale(0.96);    
+}
+
+/* ========================================== */
+/* Animation mượt mà khi mở modal[cite: 3]             */
+/* ========================================== */
+
+@keyframes modalFadeIn {
+    from { background-color: rgba(0, 0, 0, 0); }
+    to { background-color: rgba(0, 0, 0, 0.5); }
+}
+
+@keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================== */
+/* Message File & Image Styles                */
+/* ========================================== */
+
+.message-file-link {
+    text-decoration: none; /* Bỏ gạch chân mặc định của thẻ a */
+    display: inline-block;
+}
+
+/* Card hiển thị cho file thường (PDF, DOCX, ZIP...) */
+.message-file-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #e4e6eb;
+    min-width: 180px;
+    max-width: 280px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.message-file-card:hover {
+    background-color: #f7f8fa;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Ghi đè màu chữ trong card để luôn hiển thị rõ nét dù là gửi hay nhận */
+.message-file-card .file-preview-name {
+    color: #050505;
+}
+
+.message-file-card .file-preview-size {
+    color: #65676b;
+}
+
+/* Kiểu dáng cho file là Hình ảnh */
+.message-image {
+    height: 260px;          
+
+    border-radius: 16px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 1px solid #e4e6eb;
+    transition: opacity 0.2s;
+    display: block; /* Tránh khoảng trống dư thừa dưới thẻ img */
+}
+
+.message-image:hover {
+    opacity: 0.85; /* Hiệu ứng mờ nhẹ khi trỏ chuột vào ảnh báo hiệu có thể click */
+}
+
+/* ========================================== */
+/* Group Info Summary (Chỉnh sửa được)        */
+/* ========================================== */
+.group-info-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+/* Wrapper bo ngoài avatar */
+.group-avatar-edit-wrapper {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid #f0f2f5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.group-avatar-edit-wrapper.editable {
+    cursor: pointer;
+}
+
+.group-info-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Overlay đen mờ báo hiệu đổi ảnh */
+.group-avatar-edit-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.group-avatar-edit-overlay span {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.group-avatar-edit-wrapper.editable:hover .group-avatar-edit-overlay {
+    opacity: 1;
+}
+
+/* Thông tin Text */
+.group-info-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.group-info-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #050505;
+    margin: 0;
+}
+
+/* Ô nhập liệu chỉnh sửa tên nhóm */
+.group-info-name-input {
+    font-size: 20px;
+    font-weight: 600;
+    color: #050505;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin-left: -12px; /* Bù trừ khoảng trống padding để thẳng lề với chữ "Số thành viên" */
+    outline: none;
+    width: 100%;
+    max-width: 320px;
+    background-color: transparent;
+    transition: all 0.2s;
+}
+
+.group-info-name-input:focus,
+.group-info-name-input:hover {
+    background-color: #f7f8fa;
+    border-color: #0084ff;
+    box-shadow: 0 0 0 2px rgba(0, 132, 255, 0.1);
+}
+
+.group-info-count {
+    font-size: 14px;
+    color: #65676b;
+    margin: 0;
+}
+
+.group-info-count span {
+    font-weight: 600;
+    color: #0084ff;
+}
+
+/* Nút lưu thay đổi */
+.group-info-save-btn {
+    margin-top: 8px;
+    background-color: #0084ff;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    width: max-content;
+    transition: background-color 0.2s;
+}
+
+.group-info-save-btn:hover {
+    background-color: #0073e6;
+}

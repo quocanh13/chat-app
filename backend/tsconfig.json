@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDirs": ["./src"],
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "paths": {
+        "auth" : ["./src/modules/auth/index.ts"],
+        "file" : ["./src/modules/file/index.ts"],
+        "group" : ["./src/modules/group/index.ts"],
+        "message" : ["./src/modules/message/index.ts"],
+        "user" : ["./src/modules/user/index.ts"],
+        "socket" : ["./src/modules/socket/index.ts"],
+    },
+    "strict": true,
+  }
+}
